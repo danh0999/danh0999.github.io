@@ -1,4 +1,4 @@
-// Progressive enhancement: sticky header fallback, mobile nav, portal tabs, native dialog lightbox, scroll spy
+// Progressive enhancement: sticky header fallback, mobile nav, accessible tablists & screen showcases, native dialog lightbox, scroll spy
 
 (() => {
   // 1. Sticky Header State Fallback (for browsers without CSS scroll-state container queries)
@@ -44,24 +44,140 @@
     });
   }
 
-  // 3. Hokori Portal Tabs (Learner vs Admin)
-  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const targetId = tab.getAttribute('aria-controls');
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-        const panel = document.getElementById(t.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !active;
+  // 3. Scroll-edge fade fallback for horizontal tab scrollers (when CSS scroll-driven animations are unsupported)
+  if ('IntersectionObserver' in window && typeof CSS !== 'undefined' && !CSS.supports('animation-timeline', 'scroll()')) {
+    document.querySelectorAll('.tab-scroller').forEach((scroller) => {
+      const first = scroller.firstElementChild;
+      const last = scroller.lastElementChild;
+      if (!first || !last || first === last) return;
+
+      const edgeObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(({ target, intersectionRatio }) => {
+            if (target === first) scroller.classList.toggle('more-start', intersectionRatio < 1);
+            if (target === last) scroller.classList.toggle('more-end', intersectionRatio < 1);
+          });
+        },
+        { root: scroller, threshold: 1, rootMargin: '1px' }
+      );
+      edgeObserver.observe(first);
+      edgeObserver.observe(last);
+    });
+  }
+
+  // 4. Accessible Scoped Tablists + Compact Screen Showcases (with hidden="until-found" & beforematch sync)
+  const supportsUntilFound = 'onbeforematch' in HTMLElement.prototype;
+
+  document.querySelectorAll('[data-tabs]').forEach((container) => {
+    const tablist = container.querySelector('[role="tablist"]');
+    if (!tablist) return;
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = tabs
+      .map((tab) => container.querySelector(`[role="tabpanel"][aria-labelledby="${tab.id}"]`))
+      .filter(Boolean);
+
+    if (!tabs.length || panels.length !== tabs.length) return;
+
+    const counterEl = container.querySelector('[data-showcase-counter]');
+    const prevBtn = container.querySelector('[data-showcase-prev]');
+    const nextBtn = container.querySelector('[data-showcase-next]');
+
+    // Normalize initial hidden state if browser lacks hidden="until-found"
+    if (!supportsUntilFound) {
+      panels.forEach((panel, idx) => {
+        if (idx !== 0) panel.hidden = true;
       });
-      const activePanel = document.getElementById(targetId);
-      if (activePanel) activePanel.hidden = false;
+    }
+
+    const selectIndex = (nextIndex, { focusTab = false, scrollTab = true } = {}) => {
+      const total = tabs.length;
+      const safeIndex = ((nextIndex % total) + total) % total;
+
+      tabs.forEach((tab, idx) => {
+        const isSelected = idx === safeIndex;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        tab.toggleAttribute('focusgroupstart', isSelected);
+      });
+
+      panels.forEach((panel, idx) => {
+        const isSelected = idx === safeIndex;
+        if (isSelected) {
+          panel.removeAttribute('hidden');
+          panel.tabIndex = 0;
+        } else {
+          panel.removeAttribute('tabindex');
+          if (supportsUntilFound) {
+            panel.setAttribute('hidden', 'until-found');
+          } else {
+            panel.hidden = true;
+          }
+        }
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `${safeIndex + 1} / ${total}`;
+      }
+
+      const activeTab = tabs[safeIndex];
+      if (focusTab) {
+        activeTab.focus({ preventScroll: true });
+      }
+      if (scrollTab) {
+        try {
+          activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+        } catch {
+          const left = activeTab.offsetLeft - tablist.clientWidth / 2 + activeTab.offsetWidth / 2;
+          tablist.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        }
+      }
+    };
+
+    const getSelectedIndex = () =>
+      Math.max(
+        0,
+        tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')
+      );
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectIndex(idx, { focusTab: false, scrollTab: true }));
+
+      // Roving keyboard navigation (selection follows focus) across all browsers
+      tab.addEventListener('keydown', (e) => {
+        let targetIdx = null;
+        if (e.key === 'ArrowRight') targetIdx = idx + 1;
+        else if (e.key === 'ArrowLeft') targetIdx = idx - 1;
+        else if (e.key === 'Home') targetIdx = 0;
+        else if (e.key === 'End') targetIdx = tabs.length - 1;
+
+        if (targetIdx !== null) {
+          e.preventDefault();
+          selectIndex(targetIdx, { focusTab: true, scrollTab: true });
+        }
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        selectIndex(getSelectedIndex() - 1, { focusTab: false, scrollTab: true });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        selectIndex(getSelectedIndex() + 1, { focusTab: false, scrollTab: true });
+      });
+    }
+
+    // Sync tab selection when browser Find-in-Page matches text inside a hidden="until-found" panel
+    panels.forEach((panel, idx) => {
+      panel.addEventListener('beforematch', () => {
+        selectIndex(idx, { focusTab: false, scrollTab: true });
+      });
     });
   });
 
-  // 4. Native <dialog closedby="any"> Lightbox + Fallback for browsers without closedBy
+  // 5. Native <dialog closedby="any"> Lightbox + Fallback for browsers without closedBy
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
@@ -99,7 +215,7 @@
     }
   }
 
-  // 5. Active Section Scroll Spy
+  // 6. Active Section Scroll Spy
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
 

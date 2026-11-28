@@ -19,7 +19,7 @@ Software Engineering graduate from FPT University with a Front-end background, t
 
 ## SKILLS
 - **Business Analysis & Product:** Requirement Analysis, SRS & Feature Specifications, Use Case Diagrams, Flowcharts, User & Admin Flows, Business Rules, Functional / System Testing, User Guides.
-- **UI/UX & Modeling:** UI/UX Design, Wireframing, Figma, Draw.io, Basic UML, ERD Reading.
+- **UI/UX & Prototyping:** UI/UX Design, Figma (Wireframing & Interactive Flows), UX Pilot (AI-Assisted UI/Wireframe Generation), Draw.io, Basic UML, ERD Reading.
 - **Front-end & Technical:** ReactJS, JavaScript, TypeScript, HTML/CSS, Redux Toolkit, RESTful API Integration, Postman, Database Fundamentals, Agile/Scrum, SDLC, Git/GitHub.
 - **AI-Assisted Workflow:** Requirement Research, Edge-Case Analysis & Rapid UI Prototyping with Claude, ChatGPT & AI Coding Agents (verified against business rules & manual testing).
 
@@ -29,7 +29,7 @@ Software Engineering graduate from FPT University with a Front-end background, t
 
 ### Hokori – AI-Powered Japanese Learning Web Application (Graduation Capstone) | Fall 2025
 *Role: Business Analyst (Documentation & Testing) & Front-end Developer (ReactJS) | 5-Member Team | https://github.com/danh0999/Hokori-Learning*
-- **End-to-End Documentation & Diagrams:** Co-authored most non-BE project deliverables across the SDLC (Project Introduction, SRS, User Guides, Final Report). Produced use case diagrams, flowcharts, screens flow, and user/admin flows (BE-specific artifacts such as sequence diagrams and ERD were owned by BE members).
+- **Documentation, Diagrams & Prototyping:** Co-authored most non-BE deliverables across the SDLC (Project Introduction, SRS, User Guides, Final Report); produced use case diagrams, flowcharts, screens flow, user/admin flows, and early 18-screen UI prototypes (UX Pilot + Figma) refined in ReactJS (BE sequence diagrams & ERD owned by BE members).
 - **Business Rules & AI Features:** Owned analysis and user/admin flows for all 3 AI features (AI Kaiwa, AI Conversation, AI Sentence Analysis) and Admin AI Package management; wrote business rules including the Shared AI Quota model, 5 CRUD immutability/fairness rules for AI Packages, and Learner rules (BR-LR series).
 - **Testing & Delivery:** Participated in functional/system testing across the team's 14-module test suite (212 test cases) to verify API accuracy, quota gating, and rule compliance; implemented Learner & Admin modules (AI tools, JLPT mock tests, flashcards/streak, Admin AI Packages) in ReactJS + Redux Toolkit (144/275 non-merge commits).
 

@@ -193,7 +193,7 @@
             </div>
             <div>
               <h3 class="meta-heading">BA &amp; QA Deliverables</h3>
-              <p>Non-BE SRS &amp; User Guides, Use Case Diagram, Flowcharts, Screens Flow, Business Rules &amp; System Testing (212 TCs)</p>
+              <p>Non-BE SRS &amp; User Guides, Early Prototypes (UX Pilot + Figma), Use Cases, Flowcharts, Screens Flow, BRs &amp; Testing (212 TCs)</p>
             </div>
             <div>
               <h3 class="meta-heading">Technical Stack</h3>
@@ -225,9 +225,9 @@
           <p class="block-text">
             Across the SDLC, I co-authored most non-back-end documentation (Project Introduction, SRS sections,
             Software User Guides, Final Report), produced the use case diagrams, flowcharts, screens flow, and
-            user/admin flows, and owned the functional analysis for all 3 AI features plus Admin AI Package
-            governance. I also participated in system testing across the 14-module suite and built the Learner
-            and Admin modules in ReactJS. Back-end-specific diagrams (sequence diagrams, ERD) were owned by BE teammates.
+            user/admin flows, and created early 18-screen wireframes &amp; 4 prototype flows using <strong>UX Pilot + Figma</strong>
+            before refining them during ReactJS implementation. I owned the functional analysis for all 3 AI features plus Admin AI Package
+            governance and participated in system testing across the 14-module suite. Back-end-specific diagrams (sequence diagrams, ERD) were owned by BE teammates.
           </p>
         </div>
 
@@ -378,70 +378,72 @@
           <div class="block-label">04 / UI Design, ReactJS Execution &amp; API Integration</div>
           <h3 class="block-title">Delivering Learner &amp; Admin Modules End-to-End (144 Non-Merge Commits)</h3>
 
-          <div class="portal-explorer">
+          <div class="portal-explorer" data-tabs>
             <div class="portal-header">
               <p class="portal-intro">Switch between portals to inspect the exact modules and RESTful APIs I implemented:</p>
-              <div class="tab-group" role="tablist" aria-label="Hokori portal contributions">
-                <button type="button" role="tab" id="tab-learner" class="tab-btn is-active" aria-selected="true" aria-controls="panel-learner">
+              <div class="tab-scroller" role="tablist" focusgroup="tablist nomemory" aria-label="Hokori portal contributions">
+                <button type="button" role="tab" id="tab-learner" class="tab-btn" aria-selected="true" tabindex="0" focusgroupstart>
                   Learner (User) Portal
                 </button>
-                <button type="button" role="tab" id="tab-admin" class="tab-btn" aria-selected="false" aria-controls="panel-admin">
+                <button type="button" role="tab" id="tab-admin" class="tab-btn" aria-selected="false" tabindex="-1">
                   Administrator (Admin) Portal
                 </button>
               </div>
             </div>
 
-            <div id="panel-learner" role="tabpanel" aria-labelledby="tab-learner" class="portal-panel">
-              <div class="module-grid">
-                <div class="module-card">
-                  <h4>AI Kaiwa, Conversation &amp; Sentence Analysis</h4>
-                  <p>
-                    Built <code>AiKaiwaPage</code>, <code>RecordingPanel</code> (browser audio recording), <code>FeedbackPanel</code>, <code>AiConversationPage</code>,
-                    and <code>AiAnalyse</code> with error handling and live quota rendering (<code>AiQuotaOverview</code>, <code>AISidebar</code>).
-                  </p>
-                </div>
-                <div class="module-card">
-                  <h4>JLPT Mock Test Suite</h4>
-                  <p>
-                    Integrated full learner test APIs (<code>jlptLearnerSlice</code>) and built the complete test-taking UI:
-                    <code>JLPTList</code>, <code>JLPTTestPage</code>, <code>MultipleChoice</code>, <code>Reading</code>,
-                    <code>Listening</code>, and <code>Result</code> with answer overwrite support.
-                  </p>
-                </div>
-                <div class="module-card">
-                  <h4>Flashcards, Streak Days &amp; Dashboard</h4>
-                  <p>
-                    Integrated personal &amp; course flashcard CRUD APIs (<code>MyFlashcards</code>, <code>StudyModal</code>,
-                    <code>DeckCard</code>), daily study streak calculation, <code>progressSlice</code>, and <code>LearnerDashboard</code>.
-                  </p>
-                </div>
-                <div class="module-card">
-                  <h4>Marketplace, Cart, Policies &amp; Routing</h4>
-                  <p>
-                    Built course filters, <code>CourseCard</code>, <code>Cart</code>, <code>Payment</code>, <code>Policies</code>,
-                    <code>Profile/Avatar</code> updates, centralized <code>axios.js</code> config, and overall app routing (<code>Route.jsx</code>).
-                  </p>
+            <div class="tab-panels-stack">
+              <div id="panel-learner" role="tabpanel" aria-labelledby="tab-learner" class="portal-panel" tabindex="0">
+                <div class="module-grid">
+                  <div class="module-card">
+                    <h4>AI Kaiwa, Conversation &amp; Sentence Analysis</h4>
+                    <p>
+                      Built <code>AiKaiwaPage</code>, <code>RecordingPanel</code> (browser audio recording), <code>FeedbackPanel</code>, <code>AiConversationPage</code>,
+                      and <code>AiAnalyse</code> with error handling and live quota rendering (<code>AiQuotaOverview</code>, <code>AISidebar</code>).
+                    </p>
+                  </div>
+                  <div class="module-card">
+                    <h4>JLPT Mock Test Suite</h4>
+                    <p>
+                      Integrated full learner test APIs (<code>jlptLearnerSlice</code>) and built the complete test-taking UI:
+                      <code>JLPTList</code>, <code>JLPTTestPage</code>, <code>MultipleChoice</code>, <code>Reading</code>,
+                      <code>Listening</code>, and <code>Result</code> with answer overwrite support.
+                    </p>
+                  </div>
+                  <div class="module-card">
+                    <h4>Flashcards, Streak Days &amp; Dashboard</h4>
+                    <p>
+                      Integrated personal &amp; course flashcard CRUD APIs (<code>MyFlashcards</code>, <code>StudyModal</code>,
+                      <code>DeckCard</code>), daily study streak calculation, <code>progressSlice</code>, and <code>LearnerDashboard</code>.
+                    </p>
+                  </div>
+                  <div class="module-card">
+                    <h4>Marketplace, Cart, Policies &amp; Routing</h4>
+                    <p>
+                      Built course filters, <code>CourseCard</code>, <code>Cart</code>, <code>Payment</code>, <code>Policies</code>,
+                      <code>Profile/Avatar</code> updates, centralized <code>axios.js</code> config, and overall app routing (<code>Route.jsx</code>).
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" class="portal-panel" hidden>
-              <div class="module-grid">
-                <div class="module-card">
-                  <h4>AI Package CRUD &amp; Validation Rules</h4>
-                  <p>
-                    Implemented <code>Admin/pages/AiPackages.jsx</code> and <code>adminAiPackageSlice</code>
-                    to create, activate/deactivate, and validate AI packages while enforcing the
-                    <code>purchase_count = 0</code> &amp; <code>usage_count = 0</code> immutability constraints.
-                  </p>
-                </div>
-                <div class="module-card">
-                  <h4>Admin UI/UX Alignment &amp; API Verification</h4>
-                  <p>
-                    Refined Admin portal layouts for operational clarity, verified JWT-protected RESTful API
-                    payloads via Postman, and validated Admin-to-Learner synchronization (newly published packages
-                    and policies reflecting accurately on Learner screens).
-                  </p>
+              <div id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" class="portal-panel" hidden="until-found">
+                <div class="module-grid">
+                  <div class="module-card">
+                    <h4>AI Package CRUD &amp; Validation Rules</h4>
+                    <p>
+                      Implemented <code>Admin/pages/AiPackages.jsx</code> and <code>adminAiPackageSlice</code>
+                      to create, activate/deactivate, and validate AI packages while enforcing the
+                      <code>purchase_count = 0</code> &amp; <code>usage_count = 0</code> immutability constraints.
+                    </p>
+                  </div>
+                  <div class="module-card">
+                    <h4>Admin UI/UX Alignment &amp; API Verification</h4>
+                    <p>
+                      Refined Admin portal layouts for operational clarity, verified JWT-protected RESTful API
+                      payloads via Postman, and validated Admin-to-Learner synchronization (newly published packages
+                      and policies reflecting accurately on Learner screens).
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -499,29 +501,219 @@
             </div>
           </div>
 
-          <!-- Real Hokori UI Screenshots -->
-          <div class="diagram-grid diagram-grid-2" style="margin-top: 1.5rem;">
-            <figure class="artifact-card">
-              <button type="button" class="artifact-trigger" data-lightbox="assets/hokori-home.png" data-caption="Hokori — Implemented Learner Homepage, Navigation Header, Cart Badge &amp; Profile Menu">
-                <img src="assets/hokori-home.png" alt="Hokori learner homepage UI" loading="lazy" />
-                <span class="zoom-badge">Inspect full UI &nearr;</span>
-              </button>
-              <figcaption>
-                <strong>Hokori Learner Homepage &amp; Header</strong>
-                <span>Implemented ReactJS navigation bar with cart counter, notifications, and profile dropdown.</span>
-              </figcaption>
-            </figure>
+          <!-- Compact Interactive Screen & Prototype Showcase (8 Verified Screens) -->
+          <div class="screen-showcase" data-tabs data-showcase>
+            <div class="showcase-top">
+              <div class="showcase-heading">
+                <span class="mono-tag">INTERACTIVE UI &amp; PROTOTYPE WALKTHROUGH (8 SCREENS)</span>
+                <p class="showcase-sub">
+                  Switch tabs or use arrow keys to inspect the final ReactJS screens alongside our early-stage UX Pilot + Figma wireframes&mdash;compactly organized without stretching the page.
+                </p>
+              </div>
+              <div class="showcase-nav" aria-label="Slide controls">
+                <span class="showcase-counter" data-showcase-counter aria-live="polite">1 / 8</span>
+                <button type="button" class="showcase-step-btn" data-showcase-prev aria-label="Previous screen">&lsaquo;</button>
+                <button type="button" class="showcase-step-btn" data-showcase-next aria-label="Next screen">&rsaquo;</button>
+              </div>
+            </div>
 
-            <figure class="artifact-card">
-              <button type="button" class="artifact-trigger" data-lightbox="assets/hokori-login.png" data-caption="Hokori — Authentication Interface (Google OAuth &amp; Email/Password Login)">
-                <img src="assets/hokori-login.png" alt="Hokori login interface UI" loading="lazy" />
-                <span class="zoom-badge">Inspect full UI &nearr;</span>
-              </button>
-              <figcaption>
-                <strong>Authentication Screen (Email &amp; Google OAuth)</strong>
-                <span>Clean login flow enforcing BR-LR-01 unique email/social account authentication.</span>
-              </figcaption>
-            </figure>
+            <div class="tab-scroller showcase-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Hokori implemented screens and early prototype">
+              <button type="button" role="tab" id="hk-tab-1" class="showcase-tab" aria-selected="true" tabindex="0" focusgroupstart>01 &middot; Admin AI Packages</button>
+              <button type="button" role="tab" id="hk-tab-2" class="showcase-tab" aria-selected="false" tabindex="-1">02 &middot; Learner &amp; Quota</button>
+              <button type="button" role="tab" id="hk-tab-3" class="showcase-tab" aria-selected="false" tabindex="-1">03 &middot; AI Kaiwa</button>
+              <button type="button" role="tab" id="hk-tab-4" class="showcase-tab" aria-selected="false" tabindex="-1">04 &middot; AI Conversation</button>
+              <button type="button" role="tab" id="hk-tab-5" class="showcase-tab" aria-selected="false" tabindex="-1">05 &middot; AI Sentence</button>
+              <button type="button" role="tab" id="hk-tab-6" class="showcase-tab" aria-selected="false" tabindex="-1">06 &middot; JLPT Mock Exam</button>
+              <button type="button" role="tab" id="hk-tab-7" class="showcase-tab" aria-selected="false" tabindex="-1">07 &middot; Flashcards</button>
+              <button type="button" role="tab" id="hk-tab-8" class="showcase-tab" aria-selected="false" tabindex="-1">08 &middot; Early Figma + UX Pilot</button>
+            </div>
+
+            <div class="tab-panels-stack">
+              <!-- Screen 1 -->
+              <div id="hk-panel-1" role="tabpanel" aria-labelledby="hk-tab-1" tabindex="0">
+                <div class="showcase-body">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/hokori-admin-packages.png" data-caption="Hokori Admin Portal — AI Package CRUD &amp; Locked Contract Guard (Shared Quota Pool)">
+                    <span class="window-chrome" aria-hidden="true"><span></span><span></span><span></span><code>/admin/ai-packages &middot; Final ReactJS UI</code></span>
+                    <img src="assets/hokori-admin-packages.png" alt="Hokori Admin AI Packages screen showing unified total AI quota field and locked contract warning modal" loading="lazy" />
+                    <span class="zoom-badge">Inspect full UI &nearr;</span>
+                  </button>
+                  <div class="showcase-meta">
+                    <span class="showcase-role-pill">Admin Portal &middot; Business Rule Guard</span>
+                    <h4>AI Package CRUD &amp; Immutability Lock</h4>
+                    <p>
+                      Final implementation of <code>Admin/pages/AiPackages.jsx</code> enforcing both core BA decisions: a single unified
+                      <strong>Shared AI Quota</strong> field (<em>Tổng lượt AI dùng chung</em>) and disabled price/duration/quota inputs with an explicit
+                      lock banner once <code>purchase_count &gt; 0</code> or <code>usage_count &gt; 0</code>.
+                    </p>
+                    <ul class="showcase-points">
+                      <li>Prevents retroactive contract changes for active buyers</li>
+                      <li>Verified across 14 Admin AI Package system test cases</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 2 -->
+              <div id="hk-panel-2" role="tabpanel" aria-labelledby="hk-tab-2" hidden="until-found">
+                <div class="showcase-body">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/hokori-learner-dashboard.png" data-caption="Hokori Learner Dashboard — Study Streak, Course Progress &amp; Shared AI Quota Balance">
+                    <span class="window-chrome" aria-hidden="true"><span></span><span></span><span></span><code>/learner-dashboard &middot; Final ReactJS UI</code></span>
+                    <img src="assets/hokori-learner-dashboard.png" alt="Hokori Learner Dashboard displaying 14-day study streak, JLPT course progress, and 284/350 shared AI credits" loading="lazy" />
+                    <span class="zoom-badge">Inspect full UI &nearr;</span>
+                  </button>
+                  <div class="showcase-meta">
+                    <span class="showcase-role-pill">Learner Portal &middot; Shared Quota UX</span>
+                    <h4>Learner Dashboard, Streak &amp; AI Credit Pool</h4>
+                    <p>
+                      Consolidates daily learning streak (<code>14 days</code>), active N4/N3 course progress, and a single transparent
+                      <strong>Remaining AI Credits</strong> counter (<code>284 / 350</code>) shared seamlessly across all three AI tools (<code>BR-LR-17/18</code>).
+                    </p>
+                    <ul class="showcase-points">
+                      <li>Direct entry points to Kaiwa, Conversation &amp; Sentence Analysis</li>
+                      <li>Eliminates confusing per-feature credit fragmentation</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 3 -->
+              <div id="hk-panel-3" role="tabpanel" aria-labelledby="hk-tab-3" hidden="until-found">
+                <div class="showcase-body">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/hokori-ai-kaiwa.png" data-caption="Hokori AI Kaiwa — Browser Audio Recording &amp; Gemini Pronunciation Scoring">
+                    <span class="window-chrome" aria-hidden="true"><span></span><span></span><span></span><code>AI Feature 01 &middot; Kaiwa Speaking Practice</code></span>
+                    <img src="assets/hokori-ai-kaiwa.png" alt="Hokori AI Kaiwa speaking practice showing 74/100 overall score, 83/100 pronunciation, and feedback" loading="lazy" />
+                    <span class="zoom-badge">Inspect full UI &nearr;</span>
+                  </button>
+                  <div class="showcase-meta">
+                    <span class="showcase-role-pill">AI Feature 01 &middot; Speech Evaluation</span>
+                    <h4>AI Kaiwa Pronunciation Practice</h4>
+                    <p>
+                      Owned the user flow and ReactJS implementation (<code>AiKaiwaPage</code>, <code>RecordingPanel</code>, <code>FeedbackPanel</code>)
+                      capturing browser microphone audio and rendering structured Gemini scoring (Overall <code>74/100</code>, Pronunciation <code>83/100</code>,
+                      Accuracy <code>60/100</code>) plus actionable phonetic advice.
+                    </p>
+                    <ul class="showcase-points">
+                      <li>Handles mic permission states, empty-audio guards &amp; API timeouts</li>
+                      <li>Deducts 1 shared AI credit only upon valid response</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 4 -->
+              <div id="hk-panel-4" role="tabpanel" aria-labelledby="hk-tab-4" hidden="until-found">
+                <div class="showcase-body">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/hokori-ai-conversation.png" data-caption="Hokori AI Conversation — JLPT Roleplay Dialogue &amp; Post-Session Fluency Evaluation">
+                    <span class="window-chrome" aria-hidden="true"><span></span><span></span><span></span><code>AI Feature 02 &middot; Roleplay Conversation</code></span>
+                    <img src="assets/hokori-ai-conversation.png" alt="Hokori AI Conversation screen showing N5 restaurant dialogue and 75/100 session evaluation" loading="lazy" />
+                    <span class="zoom-badge">Inspect full UI &nearr;</span>
+                  </button>
+                  <div class="showcase-meta">
+                    <span class="showcase-role-pill">AI Feature 02 &middot; Contextual Dialogue</span>
+                    <h4>AI Situational Conversation by JLPT Level</h4>
+                    <p>
+                      Designed the multi-turn roleplay flow (<code>AiConversationPage</code>) where learners select a JLPT level and scenario
+                      (e.g., ordering at a restaurant in N5), converse with AI voice/text prompts, and receive an end-of-dialogue rubric score (<code>75/100</code>).
+                    </p>
+                    <ul class="showcase-points">
+                      <li>Bilingual transcript toggles for beginner scaffolding</li>
+                      <li>Clear turn limits and quota-exhaustion fallback prompts</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 5 -->
+              <div id="hk-panel-5" role="tabpanel" aria-labelledby="hk-tab-5" hidden="until-found">
+                <div class="showcase-body">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/hokori-ai-sentence.png" data-caption="Hokori AI Sentence Analysis — Japanese Grammar, Particle &amp; Vocabulary Breakdown">
+                    <span class="window-chrome" aria-hidden="true"><span></span><span></span><span></span><code>AI Feature 03 &middot; Sentence &amp; Grammar Analysis</code></span>
+                    <img src="assets/hokori-ai-sentence.png" alt="Hokori AI Sentence Analysis breaking down Japanese particles and polite verb forms" loading="lazy" />
+                    <span class="zoom-badge">Inspect full UI &nearr;</span>
+                  </button>
+                  <div class="showcase-meta">
+                    <span class="showcase-role-pill">AI Feature 03 &middot; Grammar Decomposition</span>
+                    <h4>AI Sentence &amp; Particle Breakdown</h4>
+                    <p>
+                      Built <code>AiAnalyse</code> to decompose learner-submitted Japanese sentences into vocabulary tokens, particles
+                      (<code>は</code>, <code>に</code>), and conjugation patterns (<code>〜ます</code>) tailored to the learner&rsquo;s target JLPT level.
+                    </p>
+                    <ul class="showcase-points">
+                      <li>Input length validation &amp; structured JSON response rendering</li>
+                      <li>Tested across positive, invalid-character &amp; zero-quota cases</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 6 -->
+              <div id="hk-panel-6" role="tabpanel" aria-labelledby="hk-tab-6" hidden="until-found">
+                <div class="showcase-body">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/hokori-jlpt-mock.png" data-caption="Hokori JLPT Mock Exam — Countdown Session Timer, Question Palette &amp; Exam Integrity">
+                    <span class="window-chrome" aria-hidden="true"><span></span><span></span><span></span><code>/jlpt/test/:id &middot; Timed Mock Exam</code></span>
+                    <img src="assets/hokori-jlpt-mock.png" alt="Hokori JLPT mock test interface with 89:57 countdown timer, progress bar, and question navigation palette" loading="lazy" />
+                    <span class="zoom-badge">Inspect full UI &nearr;</span>
+                  </button>
+                  <div class="showcase-meta">
+                    <span class="showcase-role-pill">Learner Assessment &middot; BR-LR-13 / BR-LR-20</span>
+                    <h4>Timed JLPT Mock Exam Runner</h4>
+                    <p>
+                      Implemented the end-to-end learner exam UI (<code>JLPTTestPage</code>, <code>jlptLearnerSlice</code>) featuring a live countdown timer,
+                      section switcher, answered/unanswered question palette, answer overwrite via <code>POST /api/jlpt/tests/{id}/answers</code>,
+                      and strict AI-tool lockout during active test sessions (<code>BR-LR-20</code>).
+                    </p>
+                    <ul class="showcase-points">
+                      <li>22 system test cases covering start, overwrite, timeout &amp; result privacy</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 7 -->
+              <div id="hk-panel-7" role="tabpanel" aria-labelledby="hk-tab-7" hidden="until-found">
+                <div class="showcase-body">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/hokori-flashcards.png" data-caption="Hokori Flashcards — Personal Vocabulary Decks, Daily Review Count &amp; Study Streak">
+                    <span class="window-chrome" aria-hidden="true"><span></span><span></span><span></span><code>/my-flashcards &middot; Personal &amp; Course Decks</code></span>
+                    <img src="assets/hokori-flashcards.png" alt="Hokori My Flashcards screen showing 3 vocabulary decks, 86 cards, and 14-day review streak" loading="lazy" />
+                    <span class="zoom-badge">Inspect full UI &nearr;</span>
+                  </button>
+                  <div class="showcase-meta">
+                    <span class="showcase-role-pill">Self-Study Retention &middot; CRUD Integration</span>
+                    <h4>Personal &amp; Course Flashcard Decks</h4>
+                    <p>
+                      Integrated deck and card CRUD APIs (<code>MyFlashcards</code>, <code>StudyModal</code>, <code>DeckCard</code>) allowing learners
+                      to organize custom N4/N3 vocabulary sets, flip cards in study mode, and maintain daily review streaks.
+                    </p>
+                    <ul class="showcase-points">
+                      <li>13 system test cases validating deck creation, edits &amp; empty states</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 8 -->
+              <div id="hk-panel-8" role="tabpanel" aria-labelledby="hk-tab-8" hidden="until-found">
+                <div class="showcase-body">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/hokori-figma-canvas.png" data-caption="Hokori Early-Stage Prototype — 18 UI Screens &amp; 4 Interactive Flows (Generated with UX Pilot &amp; Structured in Figma)">
+                    <span class="window-chrome" aria-hidden="true"><span></span><span></span><span></span><code>Figma + UX Pilot &middot; Early 18-Screen Wireframe Canvas</code></span>
+                    <img src="assets/hokori-figma-canvas.png" alt="Figma canvas of Hokori Japanese Learning Platform showing 18 early wireframe screens and 4 prototype flows" loading="lazy" />
+                    <span class="zoom-badge">Inspect Figma canvas &nearr;</span>
+                  </button>
+                  <div class="showcase-meta">
+                    <span class="showcase-role-pill">Early Discovery &middot; UX Pilot + Figma</span>
+                    <h4>From 18-Screen Early Wireframes to Final Code</h4>
+                    <p>
+                      During early discovery, we used <strong>UX Pilot</strong> to accelerate initial UI ideation and organized an
+                      <strong>18-screen, 4-flow Figma prototype</strong> covering Guest, Learner, Teacher, Moderator, and Admin journeys
+                      to align the 5-member team before coding.
+                    </p>
+                    <ul class="showcase-points">
+                      <li><strong>Honest iteration note:</strong> Early frames were intentionally refined during ReactJS delivery as business rules (e.g., unified Shared AI Quota &amp; CRUD locks) were finalized.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -581,28 +773,62 @@
             </div>
           </div>
 
-          <div class="blood-gallery">
-            <figure class="artifact-card">
-              <button type="button" class="artifact-trigger" data-lightbox="assets/blood-checkup.png" data-caption="Blood Donation — 10-Question Pre-Donation Medical Screening Form (DonateCheckup.jsx)">
-                <img src="assets/blood-checkup.png" alt="Blood Donation pre-donation medical screening form UI" loading="lazy" />
-                <span class="zoom-badge">Inspect full UI &nearr;</span>
-              </button>
-              <figcaption>
-                <strong>Pre-Donation Health Screening Form</strong>
-                <span>10-question donor eligibility questionnaire with conditional notes &amp; validation.</span>
-              </figcaption>
-            </figure>
+          <div class="screen-showcase screen-showcase-compact" data-tabs data-showcase>
+            <div class="showcase-top showcase-top-compact">
+              <span class="mono-tag">DONOR FLOW UI (3 SCREENS)</span>
+              <div class="showcase-nav" aria-label="Blood Donation screen controls">
+                <span class="showcase-counter" data-showcase-counter aria-live="polite">1 / 3</span>
+                <button type="button" class="showcase-step-btn" data-showcase-prev aria-label="Previous Blood Donation screen">&lsaquo;</button>
+                <button type="button" class="showcase-step-btn" data-showcase-next aria-label="Next Blood Donation screen">&rsaquo;</button>
+              </div>
+            </div>
 
-            <figure class="artifact-card">
-              <button type="button" class="artifact-trigger" data-lightbox="assets/blood-homepage.png" data-caption="Blood Donation — Donor Portal Homepage &amp; Date-Range Program Search">
-                <img src="assets/blood-homepage.png" alt="Blood Donation donor homepage and scheduling search UI" loading="lazy" />
-                <span class="zoom-badge">Inspect full UI &nearr;</span>
-              </button>
-              <figcaption>
-                <strong>Donor Homepage &amp; Schedule Finder</strong>
-                <span>Entry point for searching active blood donation programs by date range.</span>
-              </figcaption>
-            </figure>
+            <div class="tab-scroller showcase-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Blood Donation donor journey screens">
+              <button type="button" role="tab" id="bd-tab-1" class="showcase-tab" aria-selected="true" tabindex="0" focusgroupstart>01 &middot; Program Search</button>
+              <button type="button" role="tab" id="bd-tab-2" class="showcase-tab" aria-selected="false" tabindex="-1">02 &middot; Slot Booking</button>
+              <button type="button" role="tab" id="bd-tab-3" class="showcase-tab" aria-selected="false" tabindex="-1">03 &middot; 10-Q Screening</button>
+            </div>
+
+            <div class="tab-panels-stack">
+              <div id="bd-panel-1" role="tabpanel" aria-labelledby="bd-tab-1" tabindex="0">
+                <div class="showcase-compact-card">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/blood-homepage.png" data-caption="Blood Donation — Donor Portal Homepage &amp; Date-Range Program Search">
+                    <img src="assets/blood-homepage.png" alt="Blood Donation donor homepage and scheduling search UI" loading="lazy" />
+                    <span class="zoom-badge">Inspect full UI &nearr;</span>
+                  </button>
+                  <div class="showcase-compact-caption">
+                    <strong>Donor Homepage &amp; Date-Range Search</strong>
+                    <span>Public entry point allowing donors to search active blood donation drives by date range.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="bd-panel-2" role="tabpanel" aria-labelledby="bd-tab-2" hidden="until-found">
+                <div class="showcase-compact-card">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/blood-schedule.png" data-caption="Blood Donation — 2-Step Appointment Scheduling &amp; Required Time-Slot Validation (Schedule.jsx)">
+                    <img src="assets/blood-schedule.png" alt="Blood Donation 2-step appointment scheduling screen with city, program, and required time-slot validation" loading="lazy" />
+                    <span class="zoom-badge">Inspect full UI &nearr;</span>
+                  </button>
+                  <div class="showcase-compact-caption">
+                    <strong>2-Step Appointment Scheduling (<code>Schedule.jsx</code>)</strong>
+                    <span>Validates donation date, city, active hospital program, and mandatory time-slot selection before screening.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="bd-panel-3" role="tabpanel" aria-labelledby="bd-tab-3" hidden="until-found">
+                <div class="showcase-compact-card">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/blood-checkup.png" data-caption="Blood Donation — 10-Question Pre-Donation Medical Screening Form (DonateCheckup.jsx)">
+                    <img src="assets/blood-checkup.png" alt="Blood Donation pre-donation medical screening form UI" loading="lazy" />
+                    <span class="zoom-badge">Inspect full UI &nearr;</span>
+                  </button>
+                  <div class="showcase-compact-caption">
+                    <strong>10-Question Medical Screening (<code>DonateCheckup.jsx</code>)</strong>
+                    <span>Donor eligibility questionnaire with conditional illness notes &amp; validation aligned with BE rules.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -665,28 +891,48 @@
             </div>
           </div>
 
-          <div class="blood-gallery">
-            <figure class="artifact-card">
-              <button type="button" class="artifact-trigger" data-lightbox="assets/ratiopack-live-ui.png" data-caption="RatioPack Batch Pro — Live Browser Application UI (ratiopack-batch-pro.vercel.app)">
-                <img src="assets/ratiopack-live-ui.png" alt="RatioPack Batch Pro live web application interface" loading="lazy" />
-                <span class="zoom-badge">Inspect live UI &nearr;</span>
-              </button>
-              <figcaption>
-                <strong>Live Web Application Interface</strong>
-                <span>Zero-upload browser pipeline with instant ratio preview, Free/Pro gating, and offline-safe worker.</span>
-              </figcaption>
-            </figure>
+          <div class="screen-showcase screen-showcase-compact" data-tabs data-showcase>
+            <div class="showcase-top showcase-top-compact">
+              <span class="mono-tag">PRODUCT PREVIEW (2 VIEWS)</span>
+              <div class="showcase-nav" aria-label="RatioPack screen controls">
+                <span class="showcase-counter" data-showcase-counter aria-live="polite">1 / 2</span>
+                <button type="button" class="showcase-step-btn" data-showcase-prev aria-label="Previous RatioPack view">&lsaquo;</button>
+                <button type="button" class="showcase-step-btn" data-showcase-next aria-label="Next RatioPack view">&rsaquo;</button>
+              </div>
+            </div>
 
-            <figure class="artifact-card">
-              <button type="button" class="artifact-trigger" data-lightbox="assets/ratiopack-preview.png" data-caption="RatioPack Batch Pro — 5 Standard Etsy Print Ratios at 300 DPI Packed Under 20 MB">
-                <img src="assets/ratiopack-preview.png" alt="RatioPack Batch Pro overview showing 5 Etsy print ratios at 300 DPI" loading="lazy" />
-                <span class="zoom-badge">Inspect overview &nearr;</span>
-              </button>
-              <figcaption>
-                <strong>5 Etsy Print Ratios at True 300 DPI</strong>
-                <span>Embeds JFIF + EXIF 300 DPI metadata headers and packs multi-part ZIPs ready for Etsy listings.</span>
-              </figcaption>
-            </figure>
+            <div class="tab-scroller showcase-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="RatioPack Batch Pro product views">
+              <button type="button" role="tab" id="rp-tab-1" class="showcase-tab" aria-selected="true" tabindex="0" focusgroupstart>01 &middot; Live Web App</button>
+              <button type="button" role="tab" id="rp-tab-2" class="showcase-tab" aria-selected="false" tabindex="-1">02 &middot; 300 DPI Output</button>
+            </div>
+
+            <div class="tab-panels-stack">
+              <div id="rp-panel-1" role="tabpanel" aria-labelledby="rp-tab-1" tabindex="0">
+                <div class="showcase-compact-card">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/ratiopack-live-ui.png" data-caption="RatioPack Batch Pro — Live Browser Application UI (ratiopack-batch-pro.vercel.app)">
+                    <img src="assets/ratiopack-live-ui.png" alt="RatioPack Batch Pro live web application interface" loading="lazy" />
+                    <span class="zoom-badge">Inspect live UI &nearr;</span>
+                  </button>
+                  <div class="showcase-compact-caption">
+                    <strong>Live Web Application Interface</strong>
+                    <span>Zero-upload browser pipeline with instant ratio preview, Free/Pro gating, and offline-safe worker.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="rp-panel-2" role="tabpanel" aria-labelledby="rp-tab-2" hidden="until-found">
+                <div class="showcase-compact-card">
+                  <button type="button" class="artifact-trigger showcase-stage" data-lightbox="assets/ratiopack-preview.png" data-caption="RatioPack Batch Pro — 5 Standard Etsy Print Ratios at 300 DPI Packed Under 20 MB">
+                    <img src="assets/ratiopack-preview.png" alt="RatioPack Batch Pro overview showing 5 Etsy print ratios at 300 DPI" loading="lazy" />
+                    <span class="zoom-badge">Inspect overview &nearr;</span>
+                  </button>
+                  <div class="showcase-compact-caption">
+                    <strong>5 Etsy Print Ratios at True 300 DPI</strong>
+                    <span>Embeds JFIF + EXIF 300 DPI metadata headers and packs multi-part ZIPs ready for Etsy listings.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -801,11 +1047,11 @@
           </div>
 
           <div class="skill-group">
-            <h3>UI/UX, Modeling &amp; AI Workflow</h3>
+            <h3>UI/UX, Prototyping &amp; AI Workflow</h3>
             <ul class="tag-list">
+              <li>Figma (Wireframes &amp; Interactive Flows)</li>
+              <li>UX Pilot (AI-Assisted UI / Wireframe Generation)</li>
               <li>UI/UX Design</li>
-              <li>Wireframing</li>
-              <li>Figma</li>
               <li>Draw.io</li>
               <li>Basic UML</li>
               <li>ERD Reading</li>
@@ -813,7 +1059,7 @@
               <li>AI Coding Agents (Rapid UI Prototyping)</li>
             </ul>
             <p class="skill-note">
-              AI outputs are treated strictly as drafts and verified against project business rules, API contracts, and manual test cases.
+              Early wireframes (UX Pilot + Figma) and AI drafts are always refined and verified against business rules, API contracts, and manual test cases.
             </p>
           </div>
 
