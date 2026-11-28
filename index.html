@@ -671,63 +671,156 @@
       </div>
     </section>
 
-    <!-- 3. Supporting Project: Blood Donation -->
+    <!-- 3. Team Project: Blood Donation -->
     <section id="blood-donation" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">02 &middot; Supporting Team Project (SWP391)</span>
+          <span class="section-kicker">02 &middot; Software Development Project (SWP391)</span>
           <h2 class="section-title">Blood Donation Support System</h2>
           <p class="section-lead">
-            Team 7 (Summer 2025) &middot; Role: <strong>Business Analyst (Documentation &amp; Testing) &amp; Front-end Developer (ReactJS)</strong> &middot; 52/274 non-merge commits
+            Team 7 (Summer 2025) &middot; Role: <strong>Business Analyst (Documentation &amp; Testing) &amp; Front-end Developer (ReactJS)</strong>
           </p>
         </div>
 
-        <div class="deliverables-grid" style="margin-top: 0;">
-          <div class="deliverable-box">
-            <span class="mono-tag">ANALYSIS, FLOWS &amp; DOCUMENTATION</span>
-            <p class="block-text" style="margin: 0.65rem 0 0.75rem; font-size: 0.92rem;">
-              A multi-role web platform (Member/Donor, Blood Staff, Hospital Staff, Admin) built with
-              ReactJS + Vite and Spring Boot to streamline blood donation scheduling, medical pre-screening,
-              and donation history tracking.
-            </p>
-            <ul class="deliverable-list">
-              <li>
-                <strong>Non-BE Documentation:</strong> Co-authored Use Case specifications,
-                <em>Screens Flow Design Specification v1.0</em>, SDS sections, and <em>User Manual</em>.
-              </li>
-              <li>
-                <strong>Visual Modeling &amp; Testing:</strong> Drew use case diagrams and flowcharts for donor-facing
-                workflows, and tested donor eligibility, booking, and history rules end-to-end.
-              </li>
-            </ul>
+        <!-- Overview Bar (Matching Hokori) -->
+        <div class="case-overview">
+          <div class="case-meta-grid">
+            <div>
+              <h3 class="meta-heading">My Role &amp; Share</h3>
+              <p>BA (Documentation &amp; Testing) &amp; Front-end Developer &middot; 52/274 non-merge commits</p>
+            </div>
+            <div>
+              <h3 class="meta-heading">Owned Domains</h3>
+              <p>Donor Portal, 2-Step Slot Booking, 10-Question Health Screening, Donation History &amp; Public Pages</p>
+            </div>
+            <div>
+              <h3 class="meta-heading">BA &amp; QA Deliverables</h3>
+              <p>Use Case Specs (v1.0&ndash;v3.0), Screens Flow Spec v1.0, Non-BE SDS Sections, User Manual &amp; Workflow Testing</p>
+            </div>
+            <div>
+              <h3 class="meta-heading">Technical Stack</h3>
+              <p>React 19, Vite, Redux Toolkit, React Router, Axios (JWT), Ant Design, SCSS</p>
+            </div>
           </div>
 
-          <div class="deliverable-box">
-            <span class="mono-tag">END-TO-END DONOR PORTAL UI DELIVERED (REACTJS)</span>
-            <ul class="deliverable-list">
-              <li>
-                <strong>Booking &amp; Eligibility Guard:</strong> Built <code>Schedule</code> (2-step slot booking),
-                <code>DonateCheckup</code> (10-question medical screening with conditional validation),
-                <code>BloodDonate</code> (active slip, cancel guard, <code>18&ndash;60</code> age &amp; <code>84-day</code> recovery check),
-                and <code>History</code> / <code>AppointmentDetail</code>.
-              </li>
-              <li>
-                <strong>Portal Foundation &amp; Public Modules:</strong> Initialized repo structure, <code>Header</code>,
-                <code>Footer</code>, <code>Route.jsx</code>, <code>ProtectedRoute</code>, and built <code>Home</code>,
-                <code>Event</code> + <code>EventDetail</code>, <code>Information/FAQs</code>, <code>News/Blog</code>, and <code>Contact</code>.
-              </li>
-            </ul>
-            <div class="tag-row" style="margin-top: 0.85rem;" aria-label="Skills applied">
-              <span class="tag">Use Case Specs</span>
-              <span class="tag">Screens Flow &amp; Flowcharts</span>
-              <span class="tag">Functional Testing</span>
-              <span class="tag">ReactJS + Redux Toolkit</span>
-              <span class="tag">Private Repo (danh0999/blood-donation)</span>
-            </div>
+          <div class="case-links">
+            <span class="tag">Multi-Role Platform: Guest &middot; Member (Donor) &middot; Blood Staff &middot; Hospital Staff &middot; Admin</span>
+            <span class="tag">Private Team Repo (danh0999/blood-donation &mdash; available on request)</span>
           </div>
         </div>
 
-        <!-- Full 9-Screen Interactive Walkthrough for Blood Donation -->
+        <!-- 01. Context & Donor Eligibility Business Rules -->
+        <div class="case-block">
+          <div class="block-label">01 / Workflow Context &amp; Donor Eligibility Rules</div>
+          <h3 class="block-title">Enforcing Safe Pre-Donation Screening, Single Active Booking &amp; 84-Day Recovery Rules</h3>
+          <p class="block-text">
+            Built with ReactJS + Vite and Spring Boot to connect voluntary blood donors, hospital blood banks, and medical staff.
+            Across the project, I co-authored the non-back-end specifications (<em>Use Cases Specification v1.0&ndash;v3.0</em>,
+            <em>Screens Flow Design Specification v1.0</em>, SDS sections, and <em>User Manual</em>), drafted the role screen flows
+            in Draw.io, tested donor workflows, and built the end-to-end donor &amp; public interfaces.
+          </p>
+
+          <div class="spec-table-wrap">
+            <div class="spec-table-caption">
+              <span class="mono-tag">KEY DONOR ELIGIBILITY &amp; BOOKING CONSTRAINTS</span>
+              <span>Validated across Donor ReactJS flows and Spring Boot APIs</span>
+            </div>
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Rule Scope</th>
+                  <th scope="col">Module</th>
+                  <th scope="col">Business Constraint &amp; UI/API Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Age &amp; Profile Guard</code></td>
+                  <td>Registration Check</td>
+                  <td>Donors must have a valid birthdate on file and fall within the <strong>18&ndash;60</strong> age range before initiating booking.</td>
+                </tr>
+                <tr>
+                  <td><code>Single Active Slip</code></td>
+                  <td>Appointment State</td>
+                  <td>Blocks new bookings while an existing appointment is <code>PENDING</code> or <code>APPROVED</code>; cancellation requires explicit confirmation.</td>
+                </tr>
+                <tr>
+                  <td><code>84-Day Recovery</code></td>
+                  <td>Whole-Blood Cooldown</td>
+                  <td>Enforces a minimum <strong>84-day (12-week)</strong> interval from the latest <code>FULFILLED</code> donation date (<code>donDate</code>), showing remaining days if ineligible.</td>
+                </tr>
+                <tr>
+                  <td><code>10-Q Health Check</code></td>
+                  <td>Pre-Screening Form</td>
+                  <td>Requires all 10 medical declarations and conditional illness notes (<code>DonateCheckup</code>) after selecting a valid city, active program, and time slot.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 02. System Modeling & Diagrams (Matching Hokori 2x2 Grid) -->
+        <div class="case-block">
+          <div class="block-label">02 / System Modeling &amp; Project Diagrams (Draw.io &amp; SDS)</div>
+          <h3 class="block-title">Use Case Diagram, Multi-Role Screens Flows &amp; 17-Table Database Schema</h3>
+          <p class="block-text">
+            Click any diagram to inspect it in full resolution. I drafted the role screen flows in Draw.io and co-authored the
+            <em>Screens Flow Design Specification v1.0</em> and Use Case specs; the relational database schema (ERD) and back-end
+            sequence diagrams in the SDS were produced by BE teammates and are included for full system context.
+          </p>
+
+          <div class="diagram-grid diagram-grid-2">
+            <figure class="artifact-card">
+              <button type="button" class="artifact-trigger" data-lightbox="assets/blood-donor-flow.png" data-caption="Blood Donation — Member &amp; Guest Screens Flow (Screens Flow Design Specification v1.0)">
+                <img src="assets/blood-donor-flow.png" alt="Blood Donation Member and Guest screens flow diagram" loading="lazy" />
+                <span class="zoom-badge">Inspect full diagram &nearr;</span>
+              </button>
+              <figcaption>
+                <strong>Member &amp; Guest Screens Flow (Spec v1.0)</strong>
+                <span>Complete donor navigation flow covering Auth, Blogs, Certificates, Program Search, Registration, Progress, and History.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card">
+              <button type="button" class="artifact-trigger" data-lightbox="assets/blood-ops-flow.png" data-caption="Blood Donation — Operational Roles Screens Flow: Blood Staff, Hospital Staff &amp; Admin (Screens Flow Design Specification v1.0)">
+                <img src="assets/blood-ops-flow.png" alt="Blood Donation Blood Staff, Hospital Staff, and Admin screens flow diagrams" loading="lazy" />
+                <span class="zoom-badge">Inspect full diagram &nearr;</span>
+              </button>
+              <figcaption>
+                <strong>Operational Roles Screens Flow (Staff, Hospital &amp; Admin)</strong>
+                <span>Role-based screen architecture for Donor Approval, Blood Inventory, Hospital Requisitions, Program CRUD, and Reports.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card">
+              <button type="button" class="artifact-trigger" data-lightbox="assets/blood-ucd.png" data-caption="Blood Donation — System Use Case Diagram (Guest, Member, Blood Staff, Hospital Staff, Admin &amp; Authenticated User)">
+                <img src="assets/blood-ucd.png" alt="Blood Donation 5-actor system use case diagram" loading="lazy" />
+                <span class="zoom-badge">Inspect full diagram &nearr;</span>
+              </button>
+              <figcaption>
+                <strong>System Use Case Diagram (Draw.io)</strong>
+                <span>Functional boundaries across Guest, Member (Donor), Blood Staff, Hospital Staff, and Admin roles.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card">
+              <button type="button" class="artifact-trigger" data-lightbox="assets/blood-erd.png" data-caption="Blood Donation — 17-Table Relational Database Schema / ERD (Produced by BE Team in SDS Document)">
+                <img src="assets/blood-erd.png" alt="Blood Donation 17-table database entity relationship diagram" loading="lazy" />
+                <span class="zoom-badge">Inspect full diagram &nearr;</span>
+              </button>
+              <figcaption>
+                <strong>Database Schema / ERD (Back-end Context)</strong>
+                <span>17-table schema (<code>user</code>, <code>appointment</code>, <code>donation_program</code>, <code>health_check</code>, <code>blood_unit</code>) used to align FE payloads.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 03. Full 9-Screen Interactive Walkthrough for Blood Donation -->
+        <div class="case-block">
+          <div class="block-label">03 / UI Design, ReactJS Execution &amp; Validation</div>
+          <h3 class="block-title">Delivering the Donor &amp; Public Portal End-to-End (9 Implemented Screens)</h3>
+
         <div class="screen-showcase" data-tabs data-showcase>
           <div class="showcase-top">
             <div class="showcase-heading">
@@ -958,6 +1051,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
